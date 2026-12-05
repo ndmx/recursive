@@ -1,0 +1,95 @@
+{
+  "batch": "experiments/20260924T002008Z-paired-seeds",
+  "protocol": {
+    "training_seconds": 300,
+    "evaluation_tokens": 65536,
+    "baseline_matrix_lr": 0.025,
+    "candidate_matrix_lr": 0.02,
+    "runner_schema": 2
+  },
+  "decision_rule": "Promote 0.020 only if it improves BPB on both new seeds 43 and 44; report all three paired seeds, with seed 42 labeled exploratory.",
+  "pairs": [
+    {
+      "seed": 42,
+      "phase": "exploratory",
+      "baseline_run": "experiment-20260923T235844Z-8c98ca",
+      "candidate_run": "experiment-20260924T000355Z-e30d1f",
+      "baseline_bpb": 1.4951976813396481,
+      "candidate_bpb": 1.473080867226204,
+      "candidate_minus_baseline": -0.02211681411344424,
+      "candidate_improvement_percent": 1.4791899686219616,
+      "baseline_steps": 574,
+      "candidate_steps": 572
+    },
+    {
+      "seed": 43,
+      "phase": "confirmation",
+      "baseline_run": "experiment-20260924T002519Z-e88628",
+      "candidate_run": "experiment-20260924T002008Z-625ba3",
+      "baseline_bpb": 1.4828486806122805,
+      "candidate_bpb": 1.53401325474233,
+      "candidate_minus_baseline": 0.05116457413004949,
+      "candidate_improvement_percent": -3.4504244970513924,
+      "baseline_steps": 573,
+      "candidate_steps": 573
+    },
+    {
+      "seed": 44,
+      "phase": "confirmation",
+      "baseline_run": "experiment-20260924T003031Z-3eb991",
+      "candidate_run": "experiment-20260924T003543Z-20c28c",
+      "baseline_bpb": 1.4675210958980969,
+      "candidate_bpb": 1.4606517918555029,
+      "candidate_minus_baseline": -0.006869304042594004,
+      "candidate_improvement_percent": 0.4680889468502061,
+      "baseline_steps": 575,
+      "candidate_steps": 582
+    }
+  ],
+  "mean_baseline_bpb": 1.4818558192833418,
+  "mean_candidate_bpb": 1.4892486379413457,
+  "mean_candidate_regression_percent": 0.49888920108160234,
+  "confirmation_mean_baseline_bpb": 1.4751848882551886,
+  "confirmation_mean_candidate_bpb": 1.4973325232989163,
+  "promote": false,
+  "decision": "Retain MATRIX_LR=0.025. Candidate gains on seeds 42 and 44 do not offset the larger regression on seed 43; it failed the predeclared two-confirmation-seed rule.",
+  "checkpoint_checks": [
+    {
+      "run": "experiment-20260924T002008Z-625ba3",
+      "provenance_matches": true,
+      "only_intended_settings_changed": true,
+      "checkpoint_checksum_matches": true,
+      "strict_reload": true,
+      "finite_forward_loss": 14.881683349609375
+    },
+    {
+      "run": "experiment-20260924T002519Z-e88628",
+      "provenance_matches": true,
+      "only_intended_settings_changed": true,
+      "checkpoint_checksum_matches": true,
+      "strict_reload": true,
+      "finite_forward_loss": 14.902847290039062
+    },
+    {
+      "run": "experiment-20260924T003031Z-3eb991",
+      "provenance_matches": true,
+      "only_intended_settings_changed": true,
+      "checkpoint_checksum_matches": true,
+      "strict_reload": true,
+      "finite_forward_loss": 12.920528411865234
+    },
+    {
+      "run": "experiment-20260924T003543Z-20c28c",
+      "provenance_matches": true,
+      "only_intended_settings_changed": true,
+      "checkpoint_checksum_matches": true,
+      "strict_reload": true,
+      "finite_forward_loss": 11.361663818359375
+    }
+  ],
+  "limitations": [
+    "Only two independent confirmation seeds; seed 42 was used to select the candidate.",
+    "Fixed time budgets yield different step counts; seed 44 candidate completed 582 steps versus baseline 575.",
+    "One fixed validation slice, no statistical significance or broad generalization claim."
+  ]
+}

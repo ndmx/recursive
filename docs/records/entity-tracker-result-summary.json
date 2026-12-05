@@ -1,0 +1,8 @@
+{
+  "_source": "autoresearch-macos/docs/records/entity-tracker-result.json",
+  "_note": "Slimmed for Recursive. Full dump remains in AutoResearch.",
+  "params": 562,
+  "local_suite": "100% both seeds on 672-story suite",
+  "verdict": "accepted_in_scope",
+  "lesson": "Relational structure belongs in features and memory slots; names are references, not embeddings to memorize."
+}

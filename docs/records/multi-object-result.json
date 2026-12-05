@@ -1,0 +1,635 @@
+{
+  "models": [
+    {
+      "seed": 42,
+      "parameters": 626,
+      "single_object_regressions": {
+        "old": 432,
+        "new": 432
+      },
+      "scores": {
+        "groups": {
+          "overall": {
+            "stories": 576,
+            "events": 36000,
+            "complete_correct": 576,
+            "event_correct": 36000,
+            "final_correct": 576
+          },
+          "objects_2": {
+            "stories": 192,
+            "events": 12000,
+            "complete_correct": 192,
+            "event_correct": 12000,
+            "final_correct": 192
+          },
+          "2:25:shared_carrier:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:split_carriers:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:split_carriers:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:handoff:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:handoff:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:100:shared_carrier:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:split_carriers:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:split_carriers:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:handoff:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:handoff:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "objects_3": {
+            "stories": 192,
+            "events": 12000,
+            "complete_correct": 192,
+            "event_correct": 12000,
+            "final_correct": 192
+          },
+          "3:25:shared_carrier:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:split_carriers:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:split_carriers:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:handoff:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:handoff:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:100:shared_carrier:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:split_carriers:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:split_carriers:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:handoff:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:handoff:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "objects_4": {
+            "stories": 192,
+            "events": 12000,
+            "complete_correct": 192,
+            "event_correct": 12000,
+            "final_correct": 192
+          },
+          "4:25:shared_carrier:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:split_carriers:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:split_carriers:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:handoff:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:handoff:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:100:shared_carrier:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:split_carriers:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:split_carriers:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:handoff:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:handoff:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          }
+        },
+        "pairs": {
+          "count": 288,
+          "both_complete_correct": 288
+        },
+        "noninterference": {
+          "checks": 28216,
+          "correct": 28216
+        }
+      },
+      "renaming": {
+        "trajectory_pairs": 288,
+        "event_pairs": 18000,
+        "passed": true
+      },
+      "projection": {
+        "projected_stories": 1152,
+        "event_comparisons": 57892,
+        "passed": true
+      },
+      "weights_unchanged": true,
+      "training_updates": 0,
+      "passed": true
+    },
+    {
+      "seed": 43,
+      "parameters": 626,
+      "single_object_regressions": {
+        "old": 432,
+        "new": 432
+      },
+      "scores": {
+        "groups": {
+          "overall": {
+            "stories": 576,
+            "events": 36000,
+            "complete_correct": 576,
+            "event_correct": 36000,
+            "final_correct": 576
+          },
+          "objects_2": {
+            "stories": 192,
+            "events": 12000,
+            "complete_correct": 192,
+            "event_correct": 12000,
+            "final_correct": 192
+          },
+          "2:25:shared_carrier:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:split_carriers:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:split_carriers:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:handoff:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:25:handoff:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "2:100:shared_carrier:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:split_carriers:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:split_carriers:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:handoff:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "2:100:handoff:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "objects_3": {
+            "stories": 192,
+            "events": 12000,
+            "complete_correct": 192,
+            "event_correct": 12000,
+            "final_correct": 192
+          },
+          "3:25:shared_carrier:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:split_carriers:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:split_carriers:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:handoff:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:25:handoff:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "3:100:shared_carrier:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:split_carriers:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:split_carriers:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:handoff:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "3:100:handoff:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "objects_4": {
+            "stories": 192,
+            "events": 12000,
+            "complete_correct": 192,
+            "event_correct": 12000,
+            "final_correct": 192
+          },
+          "4:25:shared_carrier:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:split_carriers:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:split_carriers:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:handoff:original": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:25:handoff:renamed": {
+            "stories": 16,
+            "events": 400,
+            "complete_correct": 16,
+            "event_correct": 400,
+            "final_correct": 16
+          },
+          "4:100:shared_carrier:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:shared_carrier:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:split_carriers:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:split_carriers:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:handoff:original": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          },
+          "4:100:handoff:renamed": {
+            "stories": 16,
+            "events": 1600,
+            "complete_correct": 16,
+            "event_correct": 1600,
+            "final_correct": 16
+          }
+        },
+        "pairs": {
+          "count": 288,
+          "both_complete_correct": 288
+        },
+        "noninterference": {
+          "checks": 28216,
+          "correct": 28216
+        }
+      },
+      "renaming": {
+        "trajectory_pairs": 288,
+        "event_pairs": 18000,
+        "passed": true
+      },
+      "projection": {
+        "projected_stories": 1152,
+        "event_comparisons": 57892,
+        "passed": true
+      },
+      "weights_unchanged": true,
+      "training_updates": 0,
+      "passed": true
+    }
+  ],
+  "both_pass": true,
+  "final_test_read": false,
+  "training_updates": 0,
+  "run": "multi-objects-20260925T155024Z-c4278e",
+  "verified": "Full inference and simulator replay; all snapshot/parent hashes, scores, one-object compatibility and rename transformations verified."
+}

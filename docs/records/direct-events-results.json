@@ -1,0 +1,136 @@
+{
+  "protocol_sha256": "ee9628eaf1613a498e94d7c562f7de5e138f9df14cfc48ff2771d13870aab960",
+  "phases": {
+    "parent-development": {
+      "run": "direct-events-parent-development-20260928T191849Z",
+      "sha256": "783540bd92cfe029aba40b87bdfb40ca35be3a5ccd246ae29c2aaaedbf9465f1",
+      "correct": 28,
+      "total": 32,
+      "seconds": 139.99887504102662,
+      "tokens": 16470
+    },
+    "parent-heldout": {
+      "run": "direct-events-parent-heldout-20260928T192441Z",
+      "sha256": "47037a7ad80157f27016335c4bf83a6bb8887a5ea57235e8bf83cd32b299507a",
+      "correct": 60,
+      "total": 64,
+      "seconds": 268.4736509999493,
+      "tokens": 29890
+    },
+    "adapter-heldout": {
+      "run": "direct-events-adapter-heldout-20260928T192918Z",
+      "sha256": "d2289b6d5a3927b01cc94016fd644dea57b2076ec4114587d56a37bfac87f0be",
+      "correct": 64,
+      "total": 64,
+      "seconds": 45.51292224996723,
+      "tokens": 3162
+    },
+    "parent-stories": {
+      "run": "direct-events-parent-stories-20260928T193013Z",
+      "sha256": "5f7c515c7d5e5efbdb3e95ea69875ec170aaf4c5d4e5dcaebf6b897accf8dd38",
+      "correct": 6,
+      "total": 20,
+      "seconds": 483.79078745795414,
+      "tokens": 55337,
+      "exact_sequences": 6,
+      "correct_applied_events": 87,
+      "stops": {
+        "completed": 6,
+        "invalid_event": 5,
+        "sentence_mismatch": 9
+      }
+    },
+    "adapter-stories": {
+      "run": "direct-events-adapter-stories-20260928T193824Z",
+      "sha256": "faee6b969bc829bbce7ba0ad1893779e684b9b308f2fec41ada9de368b5dd119",
+      "correct": 20,
+      "total": 20,
+      "seconds": 109.02037699997891,
+      "tokens": 8171,
+      "exact_sequences": 20,
+      "correct_applied_events": 165,
+      "stops": {
+        "completed": 20
+      }
+    },
+    "parent-regression": {
+      "run": "direct-events-parent-regression-20260928T194020Z",
+      "sha256": "fc4533a65b2ab0b6c52fe57fbca41e7ec2fc164c1358c914802053bf7ba3702e",
+      "correct": 6,
+      "total": 8,
+      "seconds": 21.286169833038002,
+      "tokens": 2421
+    },
+    "adapter-regression": {
+      "run": "direct-events-adapter-regression-20260928T194054Z",
+      "sha256": "edae7f343e1462e6951edaa7308a382c2998b0c0d99e0a8ab8704a6263170a03",
+      "correct": 6,
+      "total": 8,
+      "seconds": 18.800567624974065,
+      "tokens": 1763
+    }
+  },
+  "comparisons": {
+    "heldout": {
+      "fixes": [
+        "1102-005",
+        "1102-013",
+        "1102-017",
+        "1102-029"
+      ],
+      "regressions": [],
+      "net_fixes": 4
+    },
+    "stories": {
+      "fixes": [
+        "direct-story-01",
+        "direct-story-02",
+        "direct-story-03",
+        "direct-story-05",
+        "direct-story-07",
+        "direct-story-08",
+        "direct-story-09",
+        "direct-story-10",
+        "direct-story-11",
+        "direct-story-12",
+        "direct-story-13",
+        "direct-story-15",
+        "direct-story-17",
+        "direct-story-18"
+      ],
+      "regressions": [],
+      "net_fixes": 14
+    },
+    "regression": {
+      "fixes": [],
+      "regressions": [],
+      "net_fixes": 0
+    }
+  },
+  "gates": {
+    "exact_events": true,
+    "net_fixes": true,
+    "event_regressions": true,
+    "exact_stories": true,
+    "preservation": true,
+    "prose": true
+  },
+  "decision": "keep candidate for controlled grammar",
+  "training": {
+    "run": "direct-events-pilot-20260928T192203Z",
+    "updates": 72,
+    "examples": 288,
+    "seconds": 141.08489425003063,
+    "trainable_parameters": 1605632,
+    "adapter": "runs/direct-events-pilot-20260928T192203Z/adapter",
+    "adapter_sha256": "239c48b537946eddb36acbe2a1187342f6ce74c59d3720ac1815cbaead17f8aa",
+    "base_unchanged": true,
+    "adapter_changed": true
+  },
+  "resources": {
+    "training_peak_gib": 1.3846945613622665,
+    "evaluation_peak_gib": 1.2852274514734745,
+    "max_rss_gib": 1.4262237548828125,
+    "max_swap_growth_mib": 0.0
+  }
+}

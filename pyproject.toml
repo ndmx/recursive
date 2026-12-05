@@ -1,0 +1,16 @@
+[project]
+name = "recursive"
+version = "0.1.0"
+description = "Native Systems research lab: recursive state, tools, and checked answers"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+trackers = [
+  "torch>=2.6.0",
+  "numpy>=2.2.6",
+]
+
+[tool.uv]
+package = false

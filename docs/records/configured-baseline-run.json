@@ -1,0 +1,30 @@
+{
+  "run": "experiment-20260923T235002Z-3c63ae",
+  "metrics": {
+    "schema_version": 1,
+    "val_bpb": 1.4895322783332015,
+    "training_seconds": 300.47817516326904,
+    "total_seconds": 310.4212040901184,
+    "evaluation_tokens": 65536,
+    "total_tokens": 4767744,
+    "num_steps": 582,
+    "num_params": 19661000,
+    "total_tokens_M": 4.767744,
+    "num_params_M": 19.661,
+    "device": "mps",
+    "sampled_peak_tensor_bytes": 189106688,
+    "memory_at_end": {
+      "tensor_allocated_bytes": 189106688,
+      "driver_allocated_bytes": 5689950208
+    },
+    "seed": 42,
+    "resumed_from_step": 0
+  },
+  "checkpoint_sha256": "b734a30b61843bd3b46850fdb7cb254a19a399aed021b14bb42b026f8e382fc6",
+  "checks": {
+    "checksum_matches": true,
+    "strict_reload": true,
+    "finite_forward_loss": 12.416011810302734
+  },
+  "role": "Baseline for runner schema 2, seed 42, 300 seconds, 65536 evaluation tokens"
+}

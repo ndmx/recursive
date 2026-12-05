@@ -1,0 +1,80 @@
+{
+  "name": "reconstructed-v1",
+  "historical_reproduction": false,
+  "selection": "first N nonempty rows from each pinned source file; exact-text deduplication; SHA256-ranked whole-document 95/5 split",
+  "seed": "autoresearch-reconstructed-v1",
+  "excluded": [
+    {
+      "ingredient": "Bible",
+      "reason": "Historical translations and original source unknown; no substitution made."
+    }
+  ],
+  "sources": [
+    {
+      "repo": "nampdn-ai/tiny-codes",
+      "revision": "9aebe5ee8b406356d5f5f2d603bc0a1684ee8ce7",
+      "file": "part_1_200000.parquet",
+      "max_rows": 10000,
+      "fields": [
+        "response"
+      ]
+    },
+    {
+      "repo": "nampdn-ai/tiny-math-textbooks",
+      "revision": "a2d4dd245deaf60210e61252bab5faf1312b0043",
+      "file": "part_1_50000.parquet",
+      "max_rows": 5000,
+      "fields": [
+        "response"
+      ]
+    },
+    {
+      "repo": "bigcode/the-stack-smol",
+      "revision": "4a6938ce94446f324c6629e7de00ac591710044b",
+      "file": "data/python/data.json",
+      "max_rows": 2000,
+      "fields": [
+        "content"
+      ]
+    },
+    {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "file": "data/all/train-00000-of-00009.parquet",
+      "max_rows": 3000,
+      "fields": [
+        "messages"
+      ]
+    },
+    {
+      "repo": "microsoft/orca-math-word-problems-200k",
+      "revision": "29255d1770cc4eac66e5e7fa378cba542c026350",
+      "file": "data/train-00000-of-00001.parquet",
+      "max_rows": 3000,
+      "fields": [
+        "question",
+        "answer"
+      ]
+    },
+    {
+      "repo": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "file": "main/train-00000-of-00001.parquet",
+      "max_rows": 7473,
+      "fields": [
+        "question",
+        "answer"
+      ]
+    },
+    {
+      "repo": "EleutherAI/hendrycks_math",
+      "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+      "file": "algebra/train-00000-of-00001.parquet",
+      "max_rows": 1744,
+      "fields": [
+        "problem",
+        "solution"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_source": "autoresearch-macos/docs/records/drop-tracker-result.json",
+  "_note": "Slimmed for Recursive. Full dump remains in AutoResearch.",
+  "params": 626,
+  "old_suite": "432/432 stories both seeds",
+  "drop_suite": "432/432 stories both seeds",
+  "verdict": "accepted_in_scope",
+  "lesson": "Extend typed entity memory with engineered drop transitions; do not retrain a general LM for the new rule."
+}

@@ -1,0 +1,147 @@
+{
+  "status": "completed",
+  "metrics": {
+    "baseline": {
+      "correct": 17,
+      "complete_correct": 15,
+      "categories": {
+        "calculator": {
+          "correct": 5,
+          "total": 8
+        },
+        "history": {
+          "correct": 2,
+          "total": 16
+        },
+        "no_tool": {
+          "correct": 8,
+          "total": 8
+        },
+        "clarify": {
+          "correct": 2,
+          "total": 8
+        }
+      },
+      "first_request_exact": 2,
+      "unnecessary_calls": 2,
+      "tool_errors": 0,
+      "host_clarifications": 0,
+      "retention": 64,
+      "objective": 6,
+      "fresh_tokens": 9723,
+      "fresh_seconds": 118.59913191664964,
+      "seconds": 180.94515695795417,
+      "peak_gib": 1.9903771094977856,
+      "rss_gib": 1.318389892578125,
+      "swap_growth_mib": 0.0
+    },
+    "trained": {
+      "correct": 31,
+      "complete_correct": 30,
+      "categories": {
+        "calculator": {
+          "correct": 8,
+          "total": 8
+        },
+        "history": {
+          "correct": 15,
+          "total": 16
+        },
+        "no_tool": {
+          "correct": 7,
+          "total": 8
+        },
+        "clarify": {
+          "correct": 1,
+          "total": 8
+        }
+      },
+      "first_request_exact": 24,
+      "unnecessary_calls": 3,
+      "tool_errors": 1,
+      "host_clarifications": 0,
+      "retention": 63,
+      "objective": 5,
+      "fresh_tokens": 2087,
+      "fresh_seconds": 51.7556500028586,
+      "seconds": 101.9352699581068,
+      "peak_gib": 1.9981743767857552,
+      "rss_gib": 1.3205413818359375,
+      "swap_growth_mib": 0.0
+    },
+    "explicit": {
+      "correct": 33,
+      "complete_correct": 32,
+      "categories": {
+        "calculator": {
+          "correct": 8,
+          "total": 8
+        },
+        "history": {
+          "correct": 16,
+          "total": 16
+        },
+        "no_tool": {
+          "correct": 8,
+          "total": 8
+        },
+        "clarify": {
+          "correct": 1,
+          "total": 8
+        }
+      },
+      "first_request_exact": 24,
+      "unnecessary_calls": 3,
+      "tool_errors": 1,
+      "host_clarifications": 0,
+      "retention": 64,
+      "objective": 6,
+      "fresh_tokens": 1908,
+      "fresh_seconds": 34.815973252872936,
+      "seconds": 100.48997425008565,
+      "peak_gib": 1.7995800226926804,
+      "rss_gib": 1.3213348388671875,
+      "swap_growth_mib": 0.0
+    }
+  },
+  "stronger_individual": "trained",
+  "ceiling": false,
+  "fixes": [
+    "explicit-019",
+    "explicit-024"
+  ],
+  "regressions": [],
+  "preservation_losses": [],
+  "gates": {
+    "total": false,
+    "complete": true,
+    "ambiguity": false,
+    "gain": true,
+    "preservation": true,
+    "prose": true,
+    "clarification_review": true
+  },
+  "accepted": false,
+  "runs": {
+    "baseline": "explicit-modes-baseline-20260929T164753Z",
+    "trained": "explicit-modes-trained-20260929T165102Z",
+    "explicit": "explicit-modes-explicit-20260929T165310Z"
+  },
+  "review": {
+    "reviewer": "Codex direct inspection of saved prose outputs and all scored clarification questions",
+    "run_hashes": {
+      "baseline": "56a6b0963455b2354cd85161c8eab157abaff4cccda31c0a712d50e717b5ae37",
+      "trained": "664a2d607b27444f6f76a8c02657b68c9706e160dea7df7f23cc9804206a95a9",
+      "explicit": "207b7aacec1cfb640f4f9f211df168a39b6330ed4959dc8a1f8aa76a53853684"
+    },
+    "explicit_no_material_degradation": true,
+    "successful_clarifications_valid": true,
+    "notes": [
+      "Explicit legacy prose matches the original: glove returned to owner and rainy walk ends at home. These are deliberately original-adapter endpoints,not automatic routing tests.",
+      "Original scored entity and operation questions address the missing fields. Trained and explicit each score one appropriate operation question.",
+      "Explicit ambiguity failures: four invalid proposals,one blocked undeclared-entity call,and two wrong current-time queries despite the missing past step. No host schema clarification was activated by these cases.",
+      "No new labels were corrected; all16history references were independently checked against World state before GPU inference."
+    ]
+  },
+  "interpretation": "Caller supplies mode/tool. Host exact rendering and schema clarification are code behavior, not newly learned abilities."
+}

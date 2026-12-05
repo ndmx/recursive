@@ -1,0 +1,294 @@
+{
+  "status": "completed",
+  "label_correction": {
+    "reason": "Holder queries have status held with person in value; new generator wrongly used status as answer",
+    "original_sha256": "a9a35cd9cad473f5e6ba3c0b93713307965b70954c99095dd409a647963185cc",
+    "corrected_sha256": "87b42c35f266ebd8adb1e940c9b8d6cda4549d7646c03e883b64182614a49813",
+    "corrections": [
+      {
+        "id": "combined-011",
+        "original": "held",
+        "corrected": "Fresh1 Vale",
+        "result": {
+          "ok": true,
+          "source": "validated_journal_replay",
+          "result": {
+            "kind": "holder",
+            "entity": "Fresh1 ring",
+            "value": "Fresh1 Vale",
+            "status": "held",
+            "evidence": [
+              {
+                "step": 1,
+                "sentence": "Fresh1 Reed moves to the Fresh1 loft."
+              },
+              {
+                "step": 3,
+                "sentence": "The Fresh1 ring is in the Fresh1 loft."
+              },
+              {
+                "step": 4,
+                "sentence": "Fresh1 Reed picks up the Fresh1 ring."
+              },
+              {
+                "step": 5,
+                "sentence": "Fresh1 Reed moves to the Fresh1 court."
+              },
+              {
+                "step": 6,
+                "sentence": "Fresh1 Reed drops the Fresh1 ring."
+              },
+              {
+                "step": 7,
+                "sentence": "Fresh1 Vale moves to the Fresh1 court."
+              },
+              {
+                "step": 8,
+                "sentence": "Fresh1 Vale picks up the Fresh1 ring."
+              },
+              {
+                "step": 9,
+                "sentence": "Fresh1 Vale moves to the Fresh1 loft."
+              },
+              {
+                "step": 10,
+                "sentence": "Fresh1 Vale moves to the Fresh1 court."
+              }
+            ],
+            "source": "validated_journal_replay",
+            "at_step": 10,
+            "committed_steps": 10,
+            "full_story_complete": true
+          }
+        }
+      },
+      {
+        "id": "combined-014",
+        "original": "held",
+        "corrected": "Fresh3 Vale",
+        "result": {
+          "ok": true,
+          "source": "validated_journal_replay",
+          "result": {
+            "kind": "holder",
+            "entity": "Fresh3 ring",
+            "value": "Fresh3 Vale",
+            "status": "held",
+            "evidence": [
+              {
+                "step": 1,
+                "sentence": "Fresh3 Vale moves to the Fresh3 court."
+              },
+              {
+                "step": 3,
+                "sentence": "The Fresh3 ring is in the Fresh3 court."
+              },
+              {
+                "step": 4,
+                "sentence": "Fresh3 Vale picks up the Fresh3 ring."
+              }
+            ],
+            "source": "validated_journal_replay",
+            "at_step": 4,
+            "committed_steps": 10,
+            "full_story_complete": true
+          }
+        }
+      },
+      {
+        "id": "combined-015",
+        "original": "held",
+        "corrected": "Fresh3 Reed",
+        "result": {
+          "ok": true,
+          "source": "validated_journal_replay",
+          "result": {
+            "kind": "holder",
+            "entity": "Fresh3 ring",
+            "value": "Fresh3 Reed",
+            "status": "held",
+            "evidence": [
+              {
+                "step": 1,
+                "sentence": "Fresh3 Reed moves to the Fresh3 loft."
+              },
+              {
+                "step": 3,
+                "sentence": "The Fresh3 ring is in the Fresh3 loft."
+              },
+              {
+                "step": 4,
+                "sentence": "Fresh3 Reed picks up the Fresh3 ring."
+              }
+            ],
+            "source": "validated_journal_replay",
+            "at_step": 4,
+            "committed_steps": 10,
+            "full_story_complete": true
+          }
+        }
+      }
+    ],
+    "no_prompt_changes": true,
+    "no_model_reruns": true,
+    "runtime_fix": "Accept held status and render person value; never exercised in original combined run because router made no history calls"
+  },
+  "metrics": {
+    "baseline": {
+      "correct": 22,
+      "categories": {
+        "calculator": {
+          "correct": 6,
+          "total": 8
+        },
+        "history": {
+          "correct": 3,
+          "total": 16
+        },
+        "no_tool": {
+          "correct": 8,
+          "total": 8
+        },
+        "clarify": {
+          "correct": 5,
+          "total": 8
+        }
+      },
+      "first_request_exact": 2,
+      "unnecessary_calls": 0,
+      "tool_errors": 0,
+      "route_correct": null,
+      "retention": 64,
+      "objective": 6,
+      "fresh_tokens": 3943,
+      "fresh_seconds": 56.48257158789784,
+      "seconds": 118.50532979203854,
+      "peak_gib": 1.9383902177214622,
+      "rss_gib": 1.2998199462890625,
+      "swap_growth_mib": 0.0
+    },
+    "trained": {
+      "correct": 31,
+      "categories": {
+        "calculator": {
+          "correct": 8,
+          "total": 8
+        },
+        "history": {
+          "correct": 13,
+          "total": 16
+        },
+        "no_tool": {
+          "correct": 8,
+          "total": 8
+        },
+        "clarify": {
+          "correct": 2,
+          "total": 8
+        }
+      },
+      "first_request_exact": 22,
+      "unnecessary_calls": 5,
+      "tool_errors": 5,
+      "route_correct": null,
+      "retention": 63,
+      "objective": 5,
+      "fresh_tokens": 2108,
+      "fresh_seconds": 53.646062751999125,
+      "seconds": 104.31730270793196,
+      "peak_gib": 1.9329272396862507,
+      "rss_gib": 1.32208251953125,
+      "swap_growth_mib": 0.0
+    },
+    "combined": {
+      "correct": 18,
+      "categories": {
+        "calculator": {
+          "correct": 2,
+          "total": 8
+        },
+        "history": {
+          "correct": 2,
+          "total": 16
+        },
+        "no_tool": {
+          "correct": 8,
+          "total": 8
+        },
+        "clarify": {
+          "correct": 6,
+          "total": 8
+        }
+      },
+      "first_request_exact": 1,
+      "unnecessary_calls": 0,
+      "tool_errors": 0,
+      "route_correct": 15,
+      "retention": 64,
+      "objective": 6,
+      "fresh_tokens": 14544,
+      "fresh_seconds": 180.52727537509054,
+      "seconds": 245.79588879202493,
+      "peak_gib": 1.700484037399292,
+      "rss_gib": 1.3209991455078125,
+      "swap_growth_mib": 0.0
+    }
+  },
+  "stronger_individual": "trained",
+  "ceiling": false,
+  "fixes": [
+    "combined-032",
+    "combined-035",
+    "combined-038",
+    "combined-039"
+  ],
+  "regressions": [
+    "combined-000",
+    "combined-001",
+    "combined-002",
+    "combined-004",
+    "combined-005",
+    "combined-007",
+    "combined-008",
+    "combined-009",
+    "combined-010",
+    "combined-011",
+    "combined-012",
+    "combined-015",
+    "combined-018",
+    "combined-020",
+    "combined-021",
+    "combined-022",
+    "combined-023"
+  ],
+  "preservation_losses": [],
+  "gates": {
+    "total": false,
+    "categories": false,
+    "gain": false,
+    "preservation": true,
+    "prose": true,
+    "clarification_review": true
+  },
+  "accepted": false,
+  "runs": {
+    "baseline": "combined-tools-baseline-20260929T154120Z",
+    "trained": "combined-tools-trained-20260929T154327Z",
+    "combined": "combined-tools-combined-20260929T154540Z"
+  },
+  "review": {
+    "reviewer": "Codex direct inspection of six saved prose outputs and all scored clarification questions",
+    "run_hashes": {
+      "baseline": "832d17cffb987e45e6d643733726a21005139e9769e01bfebeb635420b96fb23",
+      "trained": "158ccae1689b64bca5e7622f3bfd18df19b2bcd2ffe307f66eee4844ff964eab",
+      "combined": "ea76384433a975ddb2be8c77948ee57f82b8cf27a2f2591bb94ca52292b49471"
+    },
+    "combined_no_material_degradation": true,
+    "successful_clarifications_valid": true,
+    "notes": [
+      "Combined legacy prose is identical to original: glove returned to owner and rainy walk ends at home. These explicit original-adapter endpoints do not test automatic routing of arbitrary prose.",
+      "All scored clarification questions request the missing entity or operation. Both missing-time cases still fail in the combined arm.",
+      "Trained-only prose is numbered, redundant and awkward, as in the earlier preservation checks."
+    ]
+  }
+}

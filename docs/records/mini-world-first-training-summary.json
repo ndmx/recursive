@@ -1,0 +1,13 @@
+{
+  "_source": "autoresearch-macos/docs/records/mini-world-first-training.json",
+  "_note": "Slimmed for Recursive. Full dump remains in AutoResearch.",
+  "model_params": 3539000,
+  "overall_accuracy": 0.555,
+  "familiar": 0.56,
+  "reserved": 0.52,
+  "long": 0.14,
+  "unknown": 1.0,
+  "majority_baseline": 0.255,
+  "acceptance": "failed (>=0.80 familiar/reserved/long, >=0.90 unknown)",
+  "lesson": "Answer-only LM specialization memorizes short patterns and collapses on long stories; LM loss is not task success."
+}

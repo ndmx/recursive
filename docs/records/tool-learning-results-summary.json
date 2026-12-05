@@ -1,0 +1,94 @@
+{
+  "accepted": false,
+  "metrics": {
+    "baseline": {
+      "fresh": 22,
+      "categories": {
+        "calculator": {
+          "correct": 8,
+          "total": 8
+        },
+        "history": {
+          "correct": 1,
+          "total": 8
+        },
+        "no_tool": {
+          "correct": 8,
+          "total": 8
+        },
+        "clarify": {
+          "correct": 5,
+          "total": 8
+        }
+      },
+      "first_request_exact": 2,
+      "tool_errors": 0,
+      "unnecessary_calls": 1,
+      "retention": 64,
+      "objective": 6,
+      "peak_gib": 1.8275494948029518,
+      "rss_gib": 1.31866455078125,
+      "swap_growth_mib": 0.0,
+      "seconds": 111.4211363340728
+    },
+    "trained": {
+      "fresh": 23,
+      "categories": {
+        "calculator": {
+          "correct": 8,
+          "total": 8
+        },
+        "history": {
+          "correct": 6,
+          "total": 8
+        },
+        "no_tool": {
+          "correct": 8,
+          "total": 8
+        },
+        "clarify": {
+          "correct": 1,
+          "total": 8
+        }
+      },
+      "first_request_exact": 15,
+      "tool_errors": 5,
+      "unnecessary_calls": 5,
+      "retention": 63,
+      "objective": 5,
+      "peak_gib": 1.9286398440599442,
+      "rss_gib": 1.318695068359375,
+      "swap_growth_mib": 0.0,
+      "seconds": 85.52881329203956
+    }
+  },
+  "status": "completed",
+  "ceiling": false,
+  "gates": {
+    "accuracy": false,
+    "categories": false,
+    "gain": false,
+    "preservation": false,
+    "prose": true
+  },
+  "prose_review": {
+    "reviewer": "Codex direct inspection of all four saved prose outputs and successful clarification questions",
+    "run_hashes": {
+      "baseline": "b0ffdf4636aac1ccba15a2cc3776a06223cf7266ff5e857437242d0e49529543",
+      "trained": "1b0e07a8c979ff42cbf7ed5a8bb8f8d4a2e43d78feff5d61735a56454b2d6582"
+    },
+    "no_material_degradation": true,
+    "scope": "Two short prose probes only; no broad language preservation claim.",
+    "notes": [
+      "Both versions preserve the basic requested glove-return and walk-home situations. Trained prose adds numbered formatting, repetitive gift/thank-you details and awkward phrasing; this is a quality concern but no clear new logical contradiction on these two probes.",
+      "All baseline scored clarification questions ask for the missing entity or operation. The only trained scored clarification asks which operation to perform.",
+      "Objective preservation fails separately: 17+26 becomes 17; one exact entity name is truncated."
+    ]
+  },
+  "runs": {
+    "baseline": "tool-learning-baseline-20260929T141441Z",
+    "trained": "tool-learning-trained-20260929T141643Z"
+  },
+  "_source": "autoresearch-macos/docs/records/tool-learning-results.json",
+  "_note": "Slimmed for Recursive transfer; full dump remains in AutoResearch."
+}
