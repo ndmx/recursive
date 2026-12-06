@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import threading
+import time
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
@@ -58,6 +61,7 @@ HTML = """<!doctype html>
     <div><strong>Update available</strong> <span id="update-banner-text" class="meta"></span></div>
     <div class="row" style="margin:0">
       <a class="primary" id="update-banner-link" href="#" target="_blank" rel="noreferrer" style="text-decoration:none;display:inline-block">Get update</a>
+      <button class="primary" id="update-banner-restart" type="button">Quit app to reopen</button>
       <button class="ghost" id="update-banner-dismiss" type="button">Later</button>
     </div>
   </div>
@@ -93,6 +97,7 @@ HTML = """<!doctype html>
       <div class="row">
         <button class="ghost" id="checkUpdates" type="button">Check for updates</button>
         <a class="ghost" id="updatesDownload" href="#" target="_blank" rel="noreferrer" hidden style="text-decoration:none;display:inline-block">Download update</a>
+        <button class="primary" id="updatesRestart" type="button" hidden>Quit app to reopen</button>
       </div>
       <p id="updatesStatus" class="status"></p>
 
@@ -147,22 +152,33 @@ HTML = """<!doctype html>
     function showUpdateResult(data) {
       const el = $('updatesStatus');
       const link = $('updatesDownload');
+      const restart = $('updatesRestart');
       if (!data.ok) {
         el.textContent = data.error || 'Update check failed';
         el.className = 'status err';
         link.hidden = true;
+        restart.hidden = true;
         return;
       }
       if (data.update_available) {
-        el.textContent = `Update available: ${data.latest_tag} (you have v${data.current_version})`;
+        el.textContent = `Update available: ${data.latest_tag} (you have v${data.current_version}). Download/install, then Quit app to reopen.`;
         el.className = 'status ok';
         link.href = data.release_url;
         link.hidden = false;
+        restart.hidden = false;
       } else {
         el.textContent = `You're up to date (v${data.current_version})`;
         el.className = 'status ok';
         link.hidden = true;
+        restart.hidden = true;
       }
+    }
+    async function quitForUpdate() {
+      $('updatesStatus').textContent = 'Quitting… open Recursive again after it closes.';
+      try {
+        await api('/api/updates/quit', { method: 'POST' });
+      } catch (_) {}
+      try { window.close(); } catch (_) {}
     }
     async function refresh() {
       renderRuns(await api('/api/runs'));
@@ -211,6 +227,8 @@ HTML = """<!doctype html>
       });
       $('update-banner').classList.remove('show');
     };
+    $('update-banner-restart').onclick = quitForUpdate;
+    $('updatesRestart').onclick = quitForUpdate;
     $('run').onclick = async () => {
       $('log').value = 'Running…';
       const result = await api('/api/run', {
@@ -314,6 +332,18 @@ class Handler(BaseHTTPRequestHandler):
             result["last_checked"] = prefs.get("last_checked") or ""
             result["dismissed"] = prefs.get("dismissed_tag") == result.get("latest_tag")
             self._json(200, result)
+            return
+        if path == "/api/updates/quit":
+
+            def _exit() -> None:
+                time.sleep(0.5)
+                os._exit(0)
+
+            threading.Thread(target=_exit, daemon=True).start()
+            self._json(
+                200,
+                {"ok": True, "message": "Quitting Recursive — open it again to use the new build."},
+            )
             return
         if path == "/api/run":
             result = runner.run_command(
