@@ -30,25 +30,52 @@ def settings_path() -> Path:
     return app_data_dir() / "settings.json"
 
 
+def default_settings() -> dict:
+    return {
+        "project_dir": "",
+        "driver": "none",
+        "driver_note": "",
+        "api_key_set": False,
+        "updates": {
+            "automatic": False,
+            "last_checked": "",
+            "dismissed_tag": "",
+        },
+    }
+
+
 def load_settings() -> dict:
     path = settings_path()
+    base = default_settings()
     if not path.exists():
-        return {
-            "project_dir": "",
-            "driver": "none",
-            "driver_note": "",
-            "api_key_set": False,
-        }
+        return base
     try:
         data = json.loads(path.read_text())
-        return data if isinstance(data, dict) else {}
+        if not isinstance(data, dict):
+            return base
+        base.update({k: data.get(k, base.get(k)) for k in ("project_dir", "driver", "driver_note", "api_key_set")})
+        updates = data.get("updates") if isinstance(data.get("updates"), dict) else {}
+        base["updates"] = {
+            "automatic": bool(updates.get("automatic", False)),
+            "last_checked": str(updates.get("last_checked", "") or ""),
+            "dismissed_tag": str(updates.get("dismissed_tag", "") or ""),
+        }
+        return base
     except Exception:
-        return {}
+        return base
 
 
 def save_settings(data: dict) -> None:
     path = settings_path()
-    path.write_text(json.dumps(data, indent=2))
+    current = default_settings()
+    current.update(data or {})
+    updates = current.get("updates") if isinstance(current.get("updates"), dict) else {}
+    current["updates"] = {
+        "automatic": bool(updates.get("automatic", False)),
+        "last_checked": str(updates.get("last_checked", "") or ""),
+        "dismissed_tag": str(updates.get("dismissed_tag", "") or ""),
+    }
+    path.write_text(json.dumps(current, indent=2))
     try:
         path.chmod(0o600)
     except OSError:

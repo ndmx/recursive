@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 from urllib.parse import urlparse
 
-from recursive_desktop import runner, store
+from recursive_desktop import runner, store, updates
 
 HTML = """<!doctype html>
 <html lang="en">
@@ -25,11 +25,12 @@ HTML = """<!doctype html>
     section { padding:1.5rem; }
     section + section { border-left:1px solid var(--line); }
     h1 { font-size:1.6rem; margin:0 0 .75rem; font-family: system-ui, sans-serif; letter-spacing:-.02em; }
+    h2 { font-size:1rem; margin:1.5rem 0 .5rem; font-family: system-ui, sans-serif; letter-spacing:.04em; text-transform:uppercase; }
     p, label { color:var(--soft); }
     label { display:block; font-family:system-ui,sans-serif; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; margin:1rem 0 .35rem; }
     input, select, textarea { width:100%; padding:.7rem .8rem; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; font:inherit; }
     textarea { min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.85rem; }
-    .row { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; }
+    .row { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; align-items:center; }
     button { border:0; border-radius:999px; padding:.7rem 1.1rem; font:600 .8rem system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
     button.primary { background:var(--ink); color:var(--paper); }
     button.ghost { background:transparent; border:1px solid var(--line); color:var(--ink); }
@@ -39,14 +40,27 @@ HTML = """<!doctype html>
     .runs li.fail { border-color: rgba(160,60,40,.35); }
     .meta { font-family:system-ui,sans-serif; font-size:.75rem; color:var(--soft); }
     .note { font-size:.92rem; margin-top:1rem; }
+    .banner { display:none; margin:1rem 1.5rem 0; padding:.9rem 1rem; border:1px solid rgba(42,107,82,.35); border-radius:12px; background:#eef6f1; }
+    .banner.show { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:center; }
+    .check { display:flex; gap:.6rem; align-items:flex-start; margin-top:1rem; color:var(--ink); font-family:system-ui,sans-serif; font-size:.9rem; }
+    .status { font-family:system-ui,sans-serif; font-size:.85rem; color:var(--soft); }
+    .status.ok { color:var(--accent); }
+    .status.err { color:#a03c28; }
     @media (max-width: 900px) { main { grid-template-columns: 1fr; } section + section { border-left:0; border-top:1px solid var(--line); } }
   </style>
 </head>
 <body>
   <header>
     <strong>Recursive</strong>
-    <span class="meta">BYO keys / harness · logs stay on this machine</span>
+    <span class="meta">BYO keys / harness · logs stay on this machine · v__APP_VERSION__</span>
   </header>
+  <div id="update-banner" class="banner">
+    <div><strong>Update available</strong> <span id="update-banner-text" class="meta"></span></div>
+    <div class="row" style="margin:0">
+      <a class="primary" id="update-banner-link" href="#" target="_blank" rel="noreferrer" style="text-decoration:none;display:inline-block">Get update</a>
+      <button class="ghost" id="update-banner-dismiss" type="button">Later</button>
+    </div>
+  </div>
   <main>
     <section>
       <h1>Research runner</h1>
@@ -69,6 +83,19 @@ HTML = """<!doctype html>
       </select>
       <label>Driver note</label>
       <input id="driver_note" placeholder="How this machine’s harness should drive Recursive" />
+
+      <h2>Updates</h2>
+      <p class="note" style="margin-top:0">Checks GitHub Releases. Automatic mode only notifies — you still confirm install.</p>
+      <label class="check">
+        <input type="checkbox" id="updates_automatic" />
+        <span>Check for updates automatically when Recursive opens</span>
+      </label>
+      <div class="row">
+        <button class="ghost" id="checkUpdates" type="button">Check for updates</button>
+        <a class="ghost" id="updatesDownload" href="#" target="_blank" rel="noreferrer" hidden style="text-decoration:none;display:inline-block">Download update</a>
+      </div>
+      <p id="updatesStatus" class="status"></p>
+
       <div class="row">
         <button class="primary" id="run">Run</button>
         <button class="ghost" id="saveSettings">Save settings</button>
@@ -117,12 +144,42 @@ HTML = """<!doctype html>
         }
       }));
     }
+    function showUpdateResult(data) {
+      const el = $('updatesStatus');
+      const link = $('updatesDownload');
+      if (!data.ok) {
+        el.textContent = data.error || 'Update check failed';
+        el.className = 'status err';
+        link.hidden = true;
+        return;
+      }
+      if (data.update_available) {
+        el.textContent = `Update available: ${data.latest_tag} (you have v${data.current_version})`;
+        el.className = 'status ok';
+        link.href = data.release_url;
+        link.hidden = false;
+      } else {
+        el.textContent = `You're up to date (v${data.current_version})`;
+        el.className = 'status ok';
+        link.hidden = true;
+      }
+    }
     async function refresh() {
       renderRuns(await api('/api/runs'));
       const settings = await api('/api/settings');
       $('project').value = settings.project_dir || '';
       $('driver').value = settings.driver || 'none';
       $('driver_note').value = settings.driver_note || '';
+      $('updates_automatic').checked = !!(settings.updates && settings.updates.automatic);
+    }
+    async function maybeBanner() {
+      const data = await api('/api/updates/status');
+      if (data.ok && data.update_available && !data.dismissed) {
+        const banner = $('update-banner');
+        $('update-banner-text').textContent = `v${data.current_version} → ${data.latest_tag}`;
+        $('update-banner-link').href = data.release_url;
+        banner.classList.add('show');
+      }
     }
     $('saveSettings').onclick = async () => {
       await api('/api/settings', {
@@ -132,8 +189,27 @@ HTML = """<!doctype html>
           project_dir: $('project').value,
           driver: $('driver').value,
           driver_note: $('driver_note').value,
+          updates: { automatic: $('updates_automatic').checked },
         }),
       });
+    };
+    $('checkUpdates').onclick = async () => {
+      $('updatesStatus').textContent = 'Checking…';
+      $('updatesStatus').className = 'status';
+      const data = await api('/api/updates/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ automatic: $('updates_automatic').checked }),
+      });
+      showUpdateResult(data);
+    };
+    $('update-banner-dismiss').onclick = async () => {
+      await api('/api/updates/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dismiss: true }),
+      });
+      $('update-banner').classList.remove('show');
     };
     $('run').onclick = async () => {
       $('log').value = 'Running…';
@@ -151,10 +227,11 @@ HTML = """<!doctype html>
     };
     $('refresh').onclick = refresh;
     refresh();
+    maybeBanner();
   </script>
 </body>
 </html>
-"""
+""".replace("__APP_VERSION__", updates.APP_VERSION)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -185,6 +262,22 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/runs":
             self._json(200, store.list_runs())
             return
+        if path == "/api/updates/status":
+            current = store.load_settings()
+            prefs = current.get("updates") or {}
+            out = {
+                "ok": True,
+                "app_version": updates.APP_VERSION,
+                "automatic": bool(prefs.get("automatic")),
+                "last_checked": prefs.get("last_checked") or "",
+                "dismissed_tag": prefs.get("dismissed_tag") or "",
+            }
+            if prefs.get("automatic"):
+                check = updates.check_for_update()
+                out.update(check)
+                out["dismissed"] = prefs.get("dismissed_tag") == check.get("latest_tag")
+            self._json(200, out)
+            return
         self._json(404, {"error": "not found"})
 
     def do_POST(self) -> None:  # noqa: N802
@@ -199,8 +292,28 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/settings":
             current = store.load_settings()
             current.update({k: payload.get(k, current.get(k)) for k in ("project_dir", "driver", "driver_note")})
+            if isinstance(payload.get("updates"), dict):
+                prefs = current.get("updates") or {}
+                prefs["automatic"] = bool(payload["updates"].get("automatic", prefs.get("automatic")))
+                current["updates"] = prefs
             store.save_settings(current)
             self._json(200, current)
+            return
+        if path == "/api/updates/check":
+            current = store.load_settings()
+            prefs = current.get("updates") or {}
+            if "automatic" in payload:
+                prefs["automatic"] = bool(payload.get("automatic"))
+            result = updates.check_for_update()
+            prefs["last_checked"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            if payload.get("dismiss") and result.get("latest_tag"):
+                prefs["dismissed_tag"] = str(result.get("latest_tag"))
+            current["updates"] = prefs
+            store.save_settings(current)
+            result["automatic"] = bool(prefs.get("automatic"))
+            result["last_checked"] = prefs.get("last_checked") or ""
+            result["dismissed"] = prefs.get("dismissed_tag") == result.get("latest_tag")
+            self._json(200, result)
             return
         if path == "/api/run":
             result = runner.run_command(
