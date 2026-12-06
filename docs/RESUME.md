@@ -8,9 +8,13 @@
 - This repo holds distilled lessons, pinned evidence summaries, the miniature-world lesson, and transferred tracker modules.
 - AutoResearch (`../autoresearch-macos`) remains the historical archive with full runs, samples, and chronology.
 
+## Desktop runner
+
+`uv run recursive-app` launches the Handy-style local runner (logs + attempt history in app data). Optional `--extra desktop` for a native window.
+
 ## Next task
 
-Choose the first Recursive milestone under a frozen protocol — recommended default: host-facing recursive state loop (simulator + typed tracker + rejection validation + explicit modes) without an autonomous tool router.
+Use the desktop runner against this checkout, then choose the first frozen protocol for host-facing recursive state (simulator + typed tracker + rejection validation + explicit modes) without an autonomous tool router.
 
 ## Do not reopen without a new protocol
 

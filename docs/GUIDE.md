@@ -25,3 +25,12 @@ Pinned decisions live under `docs/records/`. Read `docs/LESSONS.md` before propo
 ## Tracker modules
 
 `src/recursive/` contains transferred entity / drop / multi-object tracker code from AutoResearch. Treat it as architecture reference until Recursive adds its own runners and package imports.
+
+## Desktop runner
+
+```sh
+uv sync --extra desktop
+uv run recursive-app
+```
+
+App data (settings + run history) lives under the platform Recursive folder. Use `--browser` to open the system browser instead of a native window.

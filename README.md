@@ -30,6 +30,17 @@ uv run python -m lessons.mini_world
 uv run python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
+## Desktop app
+
+Handy-style research runner for macOS / Windows / Linux:
+
+```sh
+uv sync --extra desktop
+uv run recursive-app
+```
+
+Point it at a project directory, run presets or a custom command, keep every attempt in local app data, and optionally note an external AI harness as the driver. Tag `recursive-v*` releases build installers via GitHub Actions.
+
 ## What this is / isn’t
 
 - **Is:** a research lab for recursive state, tools, and measurable specialists under Native Systems (NAT/V3).  
